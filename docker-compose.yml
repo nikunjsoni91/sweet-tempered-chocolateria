@@ -1,0 +1,12 @@
+services:
+  bakery:
+    build: .
+    container_name: sweet-tempered-chocolateria
+    restart: unless-stopped
+    expose:
+      - "3000"
+    networks:
+      - platform-network
+networks:
+  platform-network:
+    external: true
