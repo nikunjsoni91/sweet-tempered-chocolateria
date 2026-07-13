@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sweet Tempered Chocolateria — Website
 
-## Getting Started
+A premium, informational Next.js website for Sweet Tempered Chocolateria —
+an artisan chocolatier, specialty coffee bar and bakery in Noosa Heads, QLD.
 
-First, run the development server:
+This is a **brochure site**: no cart, no checkout, no login. Its job is
+brand awareness, SEO and driving people into the store.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything content-related lives in `/data`, so you rarely need to touch a
+component to update copy, prices or images:
 
-## Learn More
+- `data/business.ts` — name, tagline, address, phone, email, hours, social
+  links and SEO metadata. **This is the single source of truth** — the
+  navbar, footer, contact page and structured data all read from here.
+- `data/menu.ts` — every menu category and item (chocolates, gift boxes,
+  coffee, tea, pastries, cakes, bakery). Add or remove items freely; the
+  Menu page renders whatever is in this array.
+- `data/gallery.ts` — the gallery images, their alt text and category tags
+  used for filtering on `/gallery`.
 
-To learn more about Next.js, take a look at the following resources:
+## Replacing images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All images live in `public/images`. To swap a photo, drop a new file in
+that folder and update the matching `src` path in `data/gallery.ts` or the
+relevant component in `components/home/*`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes on the business data used
 
-## Deploy on Vercel
+- The brief's placeholder said "Brisbane" — the store's real Facebook page
+  lists **Noosa Heads, QLD**, so that's what's used throughout the site.
+  If Brisbane was intentional, update `data/business.ts` → `location` and
+  `contact`.
+- Phone (`+61 7 5324 0184`) and address were taken from the live Facebook
+  page. Email wasn't listed anywhere, so it's left as "Coming Soon".
+- Opening hours weren't published on Facebook or the menu, so placeholder
+  hours (7am–3pm daily) are shown with a note asking customers to confirm
+  by phone. Update `data/business.ts` → `hours` with real trading hours
+  before launch.
+- The Google Map on Home and Contact is a styled placeholder that links out
+  to Google Maps search — swap `components/contact/MapPlaceholder.tsx` for
+  a real embedded iframe once you have a Maps API key, if desired.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Extending to e-commerce later
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The brief explicitly excludes cart/checkout/login for this version. When
+ready to add ordering, the cleanest path is:
+
+1. Add a `price` → `productId` mapping in `data/menu.ts`.
+2. Introduce a cart context/provider and a `/cart` route.
+3. Wire up a payment provider (Stripe, etc.) in a new `/api` route.
+
+Nothing in the current structure needs to be torn out to support this —
+the data files and card components are already product-shaped.
+
+## Tech stack
+
+- Next.js 14 (App Router) + TypeScript
+- Tailwind CSS (custom design tokens in `tailwind.config.ts`)
+- `next/font` (Fraunces + Inter)
+- Fully responsive, mobile-first
+- SEO: per-page metadata, `sitemap.ts`, `robots.ts`, LocalBusiness JSON-LD
