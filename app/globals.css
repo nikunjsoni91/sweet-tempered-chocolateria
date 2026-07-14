@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-cream/10;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-espresso text-cream font-body antialiased;
+  }
+  ::selection {
+    @apply bg-copper/40 text-cream;
+  }
+  :focus-visible {
+    outline: 2px solid #c9a227;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-6 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-widest2 text-copper-light font-semibold;
+  }
+
+  .heading-xl {
+    @apply font-display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-light tracking-tight text-cream;
+  }
+
+  .heading-lg {
+    @apply font-display text-4xl sm:text-5xl font-light tracking-tight text-cream;
+  }
+
+  .heading-md {
+    @apply font-display text-2xl sm:text-3xl font-light tracking-tight text-cream;
+  }
+
+  .body-text {
+    @apply text-cream-muted leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-copper px-8 py-3.5 text-sm font-semibold uppercase tracking-widest text-espresso transition-all duration-300 hover:bg-gold hover:shadow-[0_0_0_1px_rgba(201,162,39,0.4)];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 px-8 py-3.5 text-sm font-semibold uppercase tracking-widest text-cream transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+
+  .card-surface {
+    @apply bg-espresso-light border border-cream/10 rounded-sm transition-colors duration-300;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+}
